@@ -97,7 +97,10 @@ Vercel Hobby is a free option for personal portfolio projects. The FastAPI app i
 
 Follow [VERCEL_DEPLOY.md](VERCEL_DEPLOY.md) for deployment steps.
 
-Vercel Hobby has usage limits and is intended for personal use. SQLite is bundled as a read-only snapshot; application updates require a redeploy. A live deployment is not claimed until its URL is verified.
+Vercel Hobby has usage limits and is intended for personal use. SQLite is bundled as a read-only snapshot; application updates require a redeploy.
+
+Live dashboard: https://rightspulse-ai.vercel.app/
+Live API health: https://rightspulse-ai.vercel.app/api/health
 
 ## Demo
 See [submission/demo_script.md](submission/demo_script.md), [submission/demo_storyboard.md](submission/demo_storyboard.md), and the public video URL placeholder in [submission/IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
@@ -108,4 +111,4 @@ See [submission/demo_script.md](submission/demo_script.md), [submission/demo_sto
 - No external LLM is used unless credentials are configured.
 - The frontend is framework-light by design for one-command local deployment.
 - Vercel Hobby has plan quotas; confirm current limits in your Vercel account.
-- A public Vercel URL is pending account import and deployment verification.
+- A public Vercel URL is live; the bundled SQLite data is a read-only synthetic snapshot.
