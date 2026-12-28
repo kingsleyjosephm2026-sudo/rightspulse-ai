@@ -10,16 +10,19 @@
 - Three trained model artefact families saved and inference scripts added.
 - Docker, Render and local setup configuration added.
 - Submission and testing structure created.
+- Public GitHub repository created and pushed: https://github.com/kingsleyjosephm2026-sudo/rightspulse-ai
 
 ## Verification
 - Synthetic generation: 100,000 transactions, 20 artists, 800 tracks.
 - Pipeline: database and Gold tables created.
 - Models: forecasting, anomaly detection and artist performance trained and saved.
+- Tests: 17 passed.
+- SQL: all 50 statements executed successfully against SQLite.
+- API: health, KPIs and AI analyst verified locally.
+- Local dashboard: http://127.0.0.1:8000
 
 ## Remaining Before Public Submission
-- Run frontend/API/browser verification and capture screenshots.
-- Generate and verify PDF reports.
-- Authenticate GitHub CLI and create/push `rightspulse-ai`.
+- Capture a real browser screenshot when Playwright or recording access is available.
 - Deploy to a hosting provider and verify live URL.
 
 ## Demo Video
