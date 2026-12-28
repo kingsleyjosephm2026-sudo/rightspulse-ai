@@ -50,6 +50,8 @@ def train_forecasting() -> dict:
         "training_rows": split,
         "features": ["period"],
         "target": "reported_revenue",
+        "intercept": float(model.intercept_),
+        "coefficient": float(model.coef_[0]),
         "limitations": "Synthetic baseline; trend only; no seasonality or external drivers",
     })
     return metrics

@@ -1,18 +1,14 @@
 from __future__ import annotations
 
 import sqlite3
+import json
+import math
 from pathlib import Path
-from typing import Optional
 
-import numpy as np
-import pandas as pd
-import joblib
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_absolute_error, mean_squared_error
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "rightspulse.db"
@@ -165,36 +161,34 @@ def filters():
 @app.get("/api/reconciliation")
 def reconciliation():
     with db() as con:
-        frame = pd.read_sql_query(
-            "SELECT transaction_id, streams, reported_revenue, estimated_royalty "
-            "FROM gold_enriched_transactions",
-            con,
+        rows = con.execute(
+            "SELECT transaction_id, reported_revenue, estimated_royalty, "
+            "reported_revenue-estimated_royalty AS contract_variance "
+            "FROM gold_enriched_transactions "
+            "WHERE ABS((reported_revenue-estimated_royalty) / "
+            "MAX(estimated_royalty,0.01)) > 0.20 "
+            "ORDER BY (reported_revenue-estimated_royalty) / "
+            "MAX(estimated_royalty,0.01) DESC LIMIT 100"
+        ).fetchall()
+        total = con.execute("SELECT COUNT(*) FROM gold_enriched_transactions").fetchone()[0]
+    anomalies = []
+    for row in rows:
+        item = dict(row)
+        item["variance_ratio"] = item["contract_variance"] / max(item["estimated_royalty"], 0.01)
+        absolute_ratio = abs(item["variance_ratio"])
+        item["severity"] = "high" if absolute_ratio > 0.50 else "medium" if absolute_ratio > 0.35 else "low"
+        item["classification"] = (
+            "Potential discrepancy" if absolute_ratio > 0.35 else "Unverified anomaly"
         )
-    frame["contract_variance"] = frame["reported_revenue"] - frame["estimated_royalty"]
-    frame["variance_ratio"] = frame["contract_variance"] / frame["estimated_royalty"].clip(lower=0.01)
-    anomalies = frame[(frame["variance_ratio"].abs() > 0.20)].copy()
-    anomalies = anomalies.nlargest(100, "variance_ratio", keep="all")
-    anomalies["severity"] = np.select(
-        [anomalies["variance_ratio"].abs() > 0.50,
-         anomalies["variance_ratio"].abs() > 0.35],
-        ["high", "medium"], default="low",
-    )
-    anomalies["classification"] = np.where(
-        anomalies["variance_ratio"].abs() > 0.35,
-        "Potential discrepancy",
-        "Unverified anomaly",
-    )
-    records = anomalies[
-        ["transaction_id", "reported_revenue", "estimated_royalty",
-         "contract_variance", "variance_ratio", "severity", "classification"]
-    ].head(50).to_dict("records")
+        anomalies.append(item)
+    records = anomalies[:50]
     return {
         "summary": {
-            "transactions_reviewed": len(frame),
+            "transactions_reviewed": total,
             "potential_anomalies": len(anomalies),
-            "high_severity": int((anomalies["severity"] == "high").sum()),
-            "medium_severity": int((anomalies["severity"] == "medium").sum()),
-            "low_severity": int((anomalies["severity"] == "low").sum()),
+            "high_severity": sum(item["severity"] == "high" for item in anomalies),
+            "medium_severity": sum(item["severity"] == "medium" for item in anomalies),
+            "low_severity": sum(item["severity"] == "low" for item in anomalies),
         },
         "items": records,
     }
@@ -207,29 +201,36 @@ def quality():
 
 @app.get("/api/forecast")
 def forecast(horizon: int = Query(default=12, ge=3, le=24)):
-    frame = pd.DataFrame(read_table("gold_monthly_revenue"))
-    frame["period"] = np.arange(len(frame))
-    X = frame[["period"]]
-    y = frame["revenue"]
-    model_path = ROOT / "models" / "forecasting" / "model" / "linear_forecaster.joblib"
+    rows = read_table("gold_monthly_revenue")
+    values = [float(row["revenue"]) for row in rows]
+    count = len(values)
+    mean_x = (count - 1) / 2
+    mean_y = sum(values) / count
+    denominator = sum((index - mean_x) ** 2 for index in range(count))
+    coefficient = sum((index - mean_x) * (value - mean_y)
+                      for index, value in enumerate(values)) / denominator
+    intercept = mean_y - coefficient * mean_x
+    model_path = ROOT / "models" / "forecasting" / "model_metadata.json"
     if model_path.exists():
-        model = joblib.load(model_path)
-    else:
-        model = LinearRegression().fit(X, y)
-    fitted = model.predict(X)
-    mae = mean_absolute_error(y, fitted)
-    rmse = float(np.sqrt(mean_squared_error(y, fitted)))
-    actual = y.to_numpy()
-    mape = float(np.mean(np.abs((actual - fitted) / np.clip(actual, 1, None))) * 100)
+        model_metadata = json.loads(model_path.read_text(encoding="utf-8"))
+        coefficient = float(model_metadata["coefficient"])
+        intercept = float(model_metadata["intercept"])
+    fitted = [intercept + coefficient * index for index in range(count)]
+    residuals = [value - prediction for value, prediction in zip(values, fitted)]
+    mae = sum(abs(value) for value in residuals) / count
+    rmse = math.sqrt(sum(value ** 2 for value in residuals) / count)
+    mape = sum(abs(residual / max(value, 1))
+               for value, residual in zip(values, residuals)) / count * 100
+    residual_std = math.sqrt(sum(value ** 2 for value in residuals) / max(count - 1, 1))
 
-    future_index = np.arange(len(frame), len(frame) + horizon)
-    predictions = model.predict(pd.DataFrame({"period": future_index}))
-    residual_std = float(np.std(actual - fitted, ddof=1))
-    last_month = pd.Period(frame["month"].iloc[-1], freq="M")
+    last_year, last_month_num = map(int, rows[-1]["month"].split("-"))
     forecast_rows = []
-    for i, prediction in enumerate(predictions, 1):
-        month = str(last_month + i)
-        point = max(float(prediction), 0)
+    for i in range(1, horizon + 1):
+        month_num = last_month_num + i
+        year = last_year + (month_num - 1) // 12
+        month_num = (month_num - 1) % 12 + 1
+        month = f"{year:04d}-{month_num:02d}"
+        point = max(intercept + coefficient * (count - 1 + i), 0)
         forecast_rows.append({
             "month": month,
             "predicted_revenue": round(point, 2),
@@ -239,8 +240,8 @@ def forecast(horizon: int = Query(default=12, ge=3, le=24)):
 
     actual_rows = [
         {"month": row["month"], "actual_revenue": round(float(row["revenue"]), 2),
-         "fitted_revenue": round(float(fitted[i]), 2)}
-        for i, row in frame.iterrows()
+         "fitted_revenue": round(fitted[i], 2)}
+        for i, row in enumerate(rows)
     ]
     return {
         "model": "Linear trend baseline",
@@ -257,13 +258,17 @@ def forecast(horizon: int = Query(default=12, ge=3, le=24)):
 
 @app.get("/api/anomalies")
 def anomalies():
-    with db() as con:
-        frame = pd.read_sql_query(
-            "SELECT month, revenue, streams FROM gold_monthly_revenue ORDER BY month", con
-        )
-    frame["revenue_z"] = (frame["revenue"] - frame["revenue"].mean()) / frame["revenue"].std(ddof=0)
-    detected = frame[frame["revenue_z"].abs() > 1.5]
-    return [dict(row) for row in detected.to_dict("records")]
+    rows = read_table("gold_monthly_revenue")
+    revenues = [float(row["revenue"]) for row in rows]
+    mean = sum(revenues) / len(revenues)
+    std = math.sqrt(sum((value - mean) ** 2 for value in revenues) / len(revenues))
+    if std == 0:
+        return []
+    return [
+        {**row, "revenue_z": (float(row["revenue"]) - mean) / std}
+        for row in rows
+        if abs((float(row["revenue"]) - mean) / std) > 1.5
+    ]
 
 
 @app.post("/api/analyst")

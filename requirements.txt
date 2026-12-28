@@ -1,11 +1,2 @@
 fastapi==0.115.12
-uvicorn[standard]==0.34.2
-pandas==3.0.1
-numpy==2.4.1
-sqlalchemy==2.0.41
-scikit-learn==1.10.0
-joblib==1.6.0
-matplotlib==3.11.2
-reportlab==5.2.0
-pytest==8.4.1
-httpx==0.28.1
+uvicorn==0.34.2

@@ -1,0 +1,6 @@
+-r requirements-analytics.txt
+pytest==8.4.1
+httpx==0.28.1
+sqlalchemy==2.0.41
+matplotlib==3.11.2
+reportlab==5.2.0

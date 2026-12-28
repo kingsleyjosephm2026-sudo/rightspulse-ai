@@ -5,5 +5,7 @@
     "period"
   ],
   "target": "reported_revenue",
+  "intercept": -408.24409110752595,
+  "coefficient": 250.47967239822017,
   "limitations": "Synthetic baseline; trend only; no seasonality or external drivers"
 }

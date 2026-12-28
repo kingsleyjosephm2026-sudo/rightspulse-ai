@@ -16,7 +16,7 @@ RightsPulse AI is a reproducible full-stack analytics product for music streamin
 - Saved, loadable model `.joblib` artefacts
 - Deterministic AI analyst with approved-table query execution and no credential requirement
 - Royalty reconciliation with severity and investigation classification
-- Docker and Render deployment configuration
+- Vercel Hobby deployment configuration and optional Docker/Render configuration
 
 ## Architecture
 `Synthetic sources -> Bronze -> Silver cleaning -> Gold SQLite tables -> FastAPI -> Interactive dashboard`
@@ -28,12 +28,12 @@ RightsPulse AI is a reproducible full-stack analytics product for music streamin
 | ML | Scikit-learn, Joblib |
 | Frontend | HTML, CSS, JavaScript |
 | Packaging | Docker, Docker Compose |
-| Deployment | Render or any Docker/Python host |
+| Deployment | Vercel Hobby (personal project) |
 
 ## Quick Start
 ```powershell
 cd "C:\project\RIGHT PULSE AI"
-py -m pip install -r requirements.txt
+py -m pip install -r requirements-analytics.txt
 py data_pipeline/generate_data.py
 py data_pipeline/run_pipeline.py
 py models/train_all.py
@@ -83,6 +83,7 @@ print(predict([36, 37, 38]))
 
 ## Tests
 ```powershell
+py -m pip install -r requirements-dev.txt
 py -m pytest -q
 ```
 
@@ -91,8 +92,12 @@ py -m pytest -q
 docker compose up --build
 ```
 
-## Deployment
-Render configuration is included in `render.yaml`. No live deployment is claimed until the URL is verified.
+## Free Vercel Deployment
+Vercel Hobby is a free option for personal portfolio projects. The FastAPI app is configured with `pyproject.toml` and `vercel.json`; its read-only SQLite database is bundled with the function.
+
+Follow [VERCEL_DEPLOY.md](VERCEL_DEPLOY.md) for deployment steps.
+
+Vercel Hobby has usage limits and is intended for personal use. SQLite is bundled as a read-only snapshot; application updates require a redeploy. A live deployment is not claimed until its URL is verified.
 
 ## Demo
 See [submission/demo_script.md](submission/demo_script.md), [submission/demo_storyboard.md](submission/demo_storyboard.md), and the public video URL placeholder in [submission/IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
@@ -102,4 +107,5 @@ See [submission/demo_script.md](submission/demo_script.md), [submission/demo_sto
 - The forecast is a linear baseline, not a production causal model.
 - No external LLM is used unless credentials are configured.
 - The frontend is framework-light by design for one-command local deployment.
-- No public GitHub or live URL should be considered published until authentication and verification complete.
+- Vercel Hobby has plan quotas; confirm current limits in your Vercel account.
+- A public Vercel URL is pending account import and deployment verification.

@@ -12,6 +12,8 @@
 - Submission and testing structure created.
 - Public GitHub repository created and pushed: https://github.com/kingsleyjosephm2026-sudo/rightspulse-ai
 - 22-KPI catalogue and Jupyter EDA notebook added.
+- Vercel Hobby deployment configuration added as the no-cost personal-project target.
+- Runtime dependencies slimmed so the FastAPI function does not require Pandas, NumPy or scikit-learn.
 
 ## Verification
 - Synthetic generation: 100,000 transactions, 20 artists, 800 tracks.
@@ -21,10 +23,12 @@
 - SQL: all 50 statements executed successfully against SQLite.
 - API: health, KPIs and AI analyst verified locally.
 - Local dashboard: http://127.0.0.1:8000
+- Vercel entrypoint imports successfully with only runtime dependencies; all 17 tests pass.
 
 ## Remaining Before Public Submission
 - Capture a real browser screenshot when Playwright or recording access is available.
-- Deploy to a hosting provider and verify live URL.
+- Import the GitHub repository into a Vercel Hobby project and verify the generated URL.
+- Docker Desktop is installed, but container verification requires WSL installation and engine startup.
 
 ## Demo Video
 Public video URL: **PENDING - add final published URL here**

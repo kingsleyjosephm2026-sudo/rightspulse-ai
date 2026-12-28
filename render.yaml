@@ -2,5 +2,5 @@ services:
   - type: web
     name: rightspulse-ai
     runtime: python
-    buildCommand: pip install -r requirements.txt && python data_pipeline/generate_data.py && python data_pipeline/run_pipeline.py && python models/train_all.py
+    buildCommand: pip install -r requirements-analytics.txt && python data_pipeline/generate_data.py && python data_pipeline/run_pipeline.py && python models/train_all.py
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
