@@ -2,12 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "app/main.py": {
-      "includeFiles": [
-        "data/rightspulse.db",
-        "app/static/**",
-        "app/templates/**",
-        "models/forecasting/model_metadata.json"
-      ],
+      "includeFiles": "{data/rightspulse.db,app/static/**,app/templates/**,models/forecasting/model_metadata.json}",
       "maxDuration": 30
     }
   }
