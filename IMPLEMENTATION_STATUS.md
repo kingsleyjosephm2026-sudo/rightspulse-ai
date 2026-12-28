@@ -11,6 +11,7 @@
 - Docker, Render and local setup configuration added.
 - Submission and testing structure created.
 - Public GitHub repository created and pushed: https://github.com/kingsleyjosephm2026-sudo/rightspulse-ai
+- 22-KPI catalogue and Jupyter EDA notebook added.
 
 ## Verification
 - Synthetic generation: 100,000 transactions, 20 artists, 800 tracks.

@@ -61,6 +61,8 @@ See [submission/data_dictionary.md](submission/data_dictionary.md) and [submissi
 - [Business questions](submission/business_questions_and_answers.md)
 - [Analytical findings](submission/analytical_findings.md)
 - [Data-quality report](submission/data_quality_report.md)
+- [KPI catalogue](submission/kpi_catalogue.md)
+- [EDA notebook](notebooks/rights_pulse_eda.ipynb)
 
 ## Models
 Actual trained artefacts are committed under [models/](models/):

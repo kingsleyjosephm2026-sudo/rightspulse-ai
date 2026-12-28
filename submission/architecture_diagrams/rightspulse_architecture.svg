@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+<rect width="1200" height="600" fill="#08111f"/>
+<g font-family="Arial" text-anchor="middle">
+<rect x="40" y="210" width="170" height="100" rx="12" fill="#12314b" stroke="#42d3cf"/>
+<text x="125" y="250" fill="#edf3fb" font-size="20" font-weight="700">Synthetic Sources</text>
+<text x="125" y="275" fill="#8290a3" font-size="13">100K transactions</text>
+<path d="M210 260 H260" stroke="#42d3cf" stroke-width="4" marker-end="url(#a)"/>
+<rect x="260" y="210" width="170" height="100" rx="12" fill="#12314b" stroke="#42d3cf"/>
+<text x="345" y="250" fill="#edf3fb" font-size="20" font-weight="700">Bronze</text><text x="345" y="275" fill="#8290a3" font-size="13">Raw preservation</text>
+<path d="M430 260 H480" stroke="#42d3cf" stroke-width="4"/>
+<rect x="480" y="210" width="170" height="100" rx="12" fill="#12314b" stroke="#42d3cf"/>
+<text x="565" y="250" fill="#edf3fb" font-size="20" font-weight="700">Silver</text><text x="565" y="275" fill="#8290a3" font-size="13">Clean and validate</text>
+<path d="M650 260 H700" stroke="#42d3cf" stroke-width="4"/>
+<rect x="700" y="210" width="170" height="100" rx="12" fill="#12314b" stroke="#42d3cf"/>
+<text x="785" y="250" fill="#edf3fb" font-size="20" font-weight="700">Gold</text><text x="785" y="275" fill="#8290a3" font-size="13">Business aggregates</text>
+<path d="M870 260 H920" stroke="#42d3cf" stroke-width="4"/>
+<rect x="920" y="210" width="240" height="100" rx="12" fill="#12314b" stroke="#42d3cf"/>
+<text x="1040" y="250" fill="#edf3fb" font-size="20" font-weight="700">FastAPI + Dashboard</text><text x="1040" y="275" fill="#8290a3" font-size="13">BI, AI analyst, models</text>
+<text x="600" y="430" fill="#edf3fb" font-size="15">SQLite operational database | Model artefacts | Read-only approved queries</text>
+</g>
+</svg>
