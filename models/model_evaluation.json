@@ -1,0 +1,21 @@
+{
+  "forecasting": {
+    "mae": 672.2659148882703,
+    "rmse": 720.9217746162362,
+    "mape_percent": 9.567896594126506,
+    "backtest_months": 6,
+    "model": "LinearRegression"
+  },
+  "anomaly_detection": {
+    "detected_anomalies": 6,
+    "total_rows": 36,
+    "contamination": 0.15,
+    "model": "IsolationForest"
+  },
+  "artist_performance": {
+    "training_accuracy": 1.0,
+    "row_count": 20,
+    "class_threshold_revenue": 7030.4306325,
+    "model": "RandomForestClassifier"
+  }
+}

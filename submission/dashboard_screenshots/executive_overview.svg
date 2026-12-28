@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#08111f"/>
+  <rect x="0" width="238" height="900" fill="#091321"/>
+  <rect x="238" width="1202" height="900" fill="#08111f"/>
+  <rect x="238" y="0" width="1202" height="78" fill="#0a1524"/>
+  <text x="270" y="48" fill="#edf3fb" font-family="Arial" font-size="24" font-weight="700">Executive Overview</text>
+  <text x="270" y="28" fill="#42d3cf" font-family="Arial" font-size="9" font-weight="700">MUSIC BUSINESS INTELLIGENCE</text>
+  <g fill="#8290a3" font-family="Arial" font-size="13">
+    <text x="30" y="55" fill="#edf3fb" font-size="18" font-weight="700">RightsPulse AI</text>
+    <text x="30" y="115">Executive Overview</text><text x="30" y="160">Revenue Analytics</text><text x="30" y="205">Artist Intelligence</text>
+    <text x="30" y="250">Market Intelligence</text><text x="30" y="295">Royalty and Licensing</text>
+  </g>
+  <g>
+    <rect x="270" y="110" width="210" height="120" rx="12" fill="#0d1929" stroke="#1a2a40"/>
+    <rect x="494" y="110" width="210" height="120" rx="12" fill="#0d1929" stroke="#1a2a40"/>
+    <rect x="718" y="110" width="210" height="120" rx="12" fill="#0d1929" stroke="#1a2a40"/>
+    <rect x="942" y="110" width="210" height="120" rx="12" fill="#0d1929" stroke="#1a2a40"/>
+    <rect x="1166" y="110" width="210" height="120" rx="12" fill="#0d1929" stroke="#1a2a40"/>
+  </g>
+  <g fill="#8290a3" font-family="Arial" font-size="11">
+    <text x="290" y="140">TOTAL REVENUE</text><text x="514" y="140">ESTIMATED ROYALTIES</text><text x="738" y="140">STREAMING VOLUME</text><text x="962" y="140">ACTIVE ARTISTS</text><text x="1186" y="140">REVENUE / STREAM</text>
+  </g>
+  <g fill="#edf3fb" font-family="Arial" font-size="26" font-weight="700">
+    <text x="290" y="190">$139,662</text><text x="514" y="190">$213,268</text><text x="738" y="190">38.2M</text><text x="962" y="190">20</text><text x="1186" y="190">$0.003655</text>
+  </g>
+  <rect x="270" y="260" width="760" height="330" rx="12" fill="#0d1929" stroke="#1a2a40"/>
+  <rect x="1044" y="260" width="332" height="330" rx="12" fill="#0d1929" stroke="#1a2a40"/>
+  <text x="292" y="292" fill="#edf3fb" font-family="Arial" font-size="14" font-weight="700">Revenue Trend</text>
+  <polyline points="320,520 390,500 460,510 530,470 600,480 670,430 740,450 810,390 880,410 950,360" fill="none" stroke="#42d3cf" stroke-width="4"/>
+  <g fill="#edf3fb" font-family="Arial" font-size="13">
+    <text x="1066" y="292" font-weight="700">Top Territories</text>
+    <text x="1066" y="340">United States</text><text x="1320" y="340">$14,238</text>
+    <text x="1066" y="380">France</text><text x="1320" y="380">$14,202</text>
+    <text x="1066" y="420">India</text><text x="1320" y="420">$14,151</text>
+  </g>
+  <rect x="270" y="610" width="760" height="220" rx="12" fill="#0d1929" stroke="#1a2a40"/>
+  <rect x="1044" y="610" width="332" height="220" rx="12" fill="#0d1929" stroke="#1a2a40"/>
+  <text x="292" y="642" fill="#edf3fb" font-family="Arial" font-size="14" font-weight="700">Top Artists</text>
+  <g fill="#edf3fb" font-family="Arial" font-size="13"><text x="1066" y="642" font-weight="700">Business Alerts</text><text x="1066" y="688">Royalty reconciliation review</text><text x="1066" y="728">Revenue concentration</text></g>
+</svg>

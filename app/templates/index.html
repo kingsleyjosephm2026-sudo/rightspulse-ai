@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RightsPulse AI | Music Intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">RP</div><div><b>RightsPulse</b><span>AI Intelligence</span></div></div>
+    <nav>
+      <button class="nav-item active" data-page="overview"><span>◫</span> Executive Overview</button>
+      <button class="nav-item" data-page="revenue"><span>↗</span> Revenue Analytics</button>
+      <button class="nav-item" data-page="artists"><span>◎</span> Artist Intelligence</button>
+      <button class="nav-item" data-page="markets"><span>⌖</span> Market Intelligence</button>
+      <button class="nav-item" data-page="royalty"><span>◆</span> Royalty & Licensing</button>
+      <button class="nav-item" data-page="forecast"><span>⌁</span> Predictive Analytics</button>
+      <button class="nav-item" data-page="analyst"><span>✦</span> AI Analyst</button>
+      <button class="nav-item" data-page="quality"><span>✓</span> Data Quality</button>
+    </nav>
+    <div class="sidebar-foot"><span class="status-dot"></span><div><b>System Operational</b><small>Data current</small></div></div>
+  </aside>
+  <main>
+    <header>
+      <div><p class="eyebrow">MUSIC BUSINESS INTELLIGENCE</p><h1 id="page-title">Executive Overview</h1></div>
+      <div class="header-actions">
+        <button class="icon-btn" title="Notifications">♢</button>
+        <button class="profile">AM</button>
+      </div>
+    </header>
+    <section class="filters">
+      <label>From <input id="date-from" type="date"></label>
+      <label>To <input id="date-to" type="date"></label>
+      <label>Artist <select id="artist-filter"><option value="">All artists</option></select></label>
+      <label>Platform <select id="platform-filter"><option value="">All platforms</option></select></label>
+      <label>Territory <select id="territory-filter"><option value="">All territories</option></select></label>
+      <button id="apply-filters" class="apply-btn">Apply filters</button>
+    </section>
+    <div id="content"></div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

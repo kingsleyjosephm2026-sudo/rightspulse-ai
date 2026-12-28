@@ -1,0 +1,7 @@
+platform_id,platform_name,rate_per_stream
+PLT001,Spotify,0.0042
+PLT002,Apple Music,0.0071
+PLT003,YouTube Music,0.0028
+PLT004,Amazon Music,0.0054
+PLT005,Deezer,0.005
+PLT006,Tidal,0.0091

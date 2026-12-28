@@ -1,0 +1,10 @@
+{
+  "model_type": "Artist performance classifier",
+  "features": [
+    "revenue",
+    "streams"
+  ],
+  "target": "high_performance",
+  "class_definition": "Revenue at or above the synthetic artist revenue median",
+  "limitation": "Training accuracy only; held-out evidence is required before operational use"
+}

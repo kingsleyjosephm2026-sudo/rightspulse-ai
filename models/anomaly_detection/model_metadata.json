@@ -1,0 +1,9 @@
+{
+  "model_type": "IsolationForest",
+  "features": [
+    "revenue",
+    "streams"
+  ],
+  "contamination": 0.15,
+  "limitations": "Monthly aggregates are a limited anomaly signal and require human review"
+}

@@ -1,0 +1,6 @@
+{
+  "detected_anomalies": 6,
+  "total_rows": 36,
+  "contamination": 0.15,
+  "model": "IsolationForest"
+}

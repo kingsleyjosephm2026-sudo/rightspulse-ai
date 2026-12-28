@@ -1,0 +1,9 @@
+services:
+  rightspulse:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      RIGHTSPULSE_DATABASE: /app/data/rightspulse.db
+    volumes:
+      - ./data:/app/data

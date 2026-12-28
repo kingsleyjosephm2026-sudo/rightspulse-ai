@@ -1,0 +1,7 @@
+{
+  "transactions": 100000,
+  "tracks": 800,
+  "artists": 20,
+  "duplicates_removed": 0,
+  "database": "C:\\project\\RIGHT PULSE AI\\data\\rightspulse.db"
+}

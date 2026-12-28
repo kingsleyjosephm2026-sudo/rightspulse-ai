@@ -1,0 +1,9 @@
+{
+  "model_type": "Monthly revenue linear trend",
+  "training_rows": 30,
+  "features": [
+    "period"
+  ],
+  "target": "reported_revenue",
+  "limitations": "Synthetic baseline; trend only; no seasonality or external drivers"
+}
